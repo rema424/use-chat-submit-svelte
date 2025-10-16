@@ -1,15 +1,22 @@
-export type {
-  SubmitMode,
-  ModKeyOption,
-  EnabledOption,
-  UseChatSubmitOptions,
-  UseChatSubmitReturn,
-  ShortcutHintLabels,
+export {
+  useChatSubmit,
+  chatSubmit,
+  type SubmitMode,
+  type ModKeyOption,
+  type EnabledOption,
+  type ChatSubmitOptions,
+  type UseChatSubmitOptions,
+  type UseChatSubmitReturn,
+  type ShortcutHintLabels,
+  type ChatSubmitActionParams,
+  type ChatSubmitActionBinding,
 } from "./useChatSubmit";
-export { useChatSubmit } from "./useChatSubmit";
 export {
   beautifyKeyText,
   beautifyKeyTextList,
-  getUserAgentSummary,
+  resolveUserAgentSummary,
   type UserAgentSummary,
-} from "./utils";
+  type BeautifyKeyTextInputKey,
+  type ShortcutHintLabelStyle,
+  type ModKey,
+} from "./utils.svelte";

@@ -1,0 +1,32 @@
+{
+  "useTabs": false,
+  "tabWidth": 2,
+  "singleQuote": false,
+  "trailingComma": "all",
+  "printWidth": 100,
+  "plugins": ["prettier-plugin-svelte", "@ianvs/prettier-plugin-sort-imports"],
+  "overrides": [
+    {
+      "files": "*.svelte",
+      "options": {
+        "parser": "svelte"
+      }
+    }
+  ],
+  "importOrder": [
+    "^(svelte/(.*)$)|^(svelte$)",
+    "^(@sveltejs/(.*)$)|^(@sveltejs/kit$)",
+    "^(@inertiajs/(.*)$)|^(@inertiajs/svelte$)",
+    "^(laravel-vite-plugin/(.*)$)|^(laravel-vite-plugin$)",
+    "",
+    "<THIRD_PARTY_MODULES>",
+    "",
+    "^[./]",
+    "",
+    "^\\$app/(.*)$",
+    "^\\$env/(.*)$",
+    "^\\$service-worker",
+    "^\\$lib/(.*)$"
+  ],
+  "importOrderParserPlugins": ["typescript", "importAssertions"]
+}

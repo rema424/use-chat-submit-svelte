@@ -1,15 +1,31 @@
-## Develop
+# Contributing
 
-This repository includes a simple demo built with Vite. During development, run the demo server and the library's tsup watcher in parallel.
+Thanks for taking the time to improve **use-chat-submit-svelte**! This fork adapts the original React hook to Svelte 5, so pull requests and issues that focus on the Svelte runtime are very welcome.
 
-- Install dependencies: `pnpm install`
-- Start dev server (demo): `pnpm dev`
-- Build demo for production: `pnpm run demo:build` (outputs to `dist-demo/`)
-- Preview demo production build: `pnpm run demo:preview`
+## Getting Started
 
-The demo directly imports `../src` from within the `demo/` directory. The code published to the package is built with `pnpm run build` and output to `dist/`.
-
-## Publish
 ```bash
-pnpm publish
+pnpm install
 ```
+
+## Development Workflow
+
+- `pnpm dev` – Run the Svelte demo (Vite) at `demo/` for manual testing
+- `pnpm build` – Build the library with `tsup` (outputs to `dist/`)
+- `pnpm lint` – Lint the project with ESLint + Prettier
+- `pnpm check` – Type-check with `svelte-check`
+- `pnpm test` – Run Vitest with @testing-library/svelte
+
+The demo imports from `src/` via the `@lib` alias. When touching behavior or types, please update tests alongside the implementation.
+
+## Release Process (Maintainers)
+
+1. `pnpm lint && pnpm check && pnpm test && pnpm build`
+2. `npm version <patch|minor|major>`
+3. `pnpm publish --access public`
+4. Update the changelog and draft a GitHub Release
+5. Notify the original author (see `docs/release-checklist.md`)
+
+## License
+
+This project is licensed under [MIT](LICENSE). Please keep the original React implementation credits intact.

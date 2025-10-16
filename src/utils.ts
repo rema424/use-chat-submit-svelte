@@ -1,55 +1,35 @@
-/// <reference types="user-agent-data-types" />
-
-import * as React from "react";
-
 export type UserAgentSummary = {
   isAppleDevice: boolean;
   isMobile: boolean;
 };
-
-export function getUserAgentSummary(): undefined | UserAgentSummary {
-  if (typeof window === "undefined") return undefined;
-
-  const uaData = navigator.userAgentData;
-  if (uaData) {
-    const platform = uaData.platform.toLowerCase();
-    return {
-      isAppleDevice: ["macos", "ios"].includes(platform),
-      isMobile: uaData.mobile,
-    };
-  }
-
-  const ua: string = navigator.userAgent.toLowerCase();
-
-  const isIos =
-    /iphone|ipad/.test(ua) || (/mac os/.test(ua) && "ontouchend" in document);
-
-  const isMac = /mac os x|macintosh/.test(ua);
-  const isAppleDevice = isIos || isMac;
-  const isMobile = isIos || /android/.test(ua);
-
-  return { isAppleDevice, isMobile };
-}
-
-export function useUserAgentSummary(
-  uaSummaryHint?: UserAgentSummary
-): undefined | UserAgentSummary {
-  const [uaSummary, setUaSummary] = React.useState<
-    UserAgentSummary | undefined
-  >(uaSummaryHint);
-
-  React.useLayoutEffect(() => {
-    setUaSummary((prev) => prev || getUserAgentSummary());
-  }, []);
-
-  return uaSummary;
-}
 
 export type ModKey = "meta" | "ctrl";
 
 export type ShortcutHintLabelStyle = "auto" | "symbols" | "text";
 
 export type BeautifyKeyTextInputKey = ModKey | "shift" | "enter";
+
+export function resolveUserAgentSummary(hint?: UserAgentSummary): UserAgentSummary | undefined {
+  if (hint) return hint;
+  if (typeof window === "undefined") return undefined;
+
+  const uaData = navigator.userAgentData;
+  if (uaData) {
+    const platform = uaData.platform.toLowerCase();
+    return {
+      isAppleDevice: platform === "macos" || platform === "ios",
+      isMobile: uaData.mobile,
+    };
+  }
+
+  const ua = navigator.userAgent.toLowerCase();
+  const isIos = /iphone|ipad/.test(ua) || (/mac os/.test(ua) && "ontouchend" in document);
+  const isMac = /mac os x|macintosh/.test(ua);
+  const isAppleDevice = isIos || isMac;
+  const isMobile = isIos || /android/.test(ua);
+
+  return { isAppleDevice, isMobile };
+}
 
 export function beautifyKeyText({
   key,
@@ -72,7 +52,7 @@ export function beautifyKeyText({
       return isApple && hintLabelStyle === "symbols" ? "⏎" : "Enter";
     default: {
       const _exhaustiveCheck: never = key;
-      return key;
+      return _exhaustiveCheck;
     }
   }
 }
@@ -87,4 +67,12 @@ export function beautifyKeyTextList({
   hintLabelStyle: ShortcutHintLabelStyle;
 }): string[] {
   return keys.map((key) => beautifyKeyText({ key, isApple, hintLabelStyle }));
+}
+
+export function isApplePlatform(summary?: UserAgentSummary): boolean | undefined {
+  return summary?.isAppleDevice;
+}
+
+export function isMobilePlatform(summary?: UserAgentSummary): boolean | undefined {
+  return summary?.isMobile;
 }
